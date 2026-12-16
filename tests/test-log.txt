@@ -1,0 +1,38 @@
+The Moonlit Menagerie — real test log (2026-12-17 CST)
+
+Static validation
+  node tests/validate-entry.mjs
+  206 checks passed; 4 rooms; 48 unique differences; every hotspot centre
+  hits itself and its 90% edge is forgiving; no network APIs or remote
+  references; 10 game files; source 115,686 bytes (< 163,840 dossier cap).
+
+Browser gameplay (Playwright, Chromium, 1280x720)
+  Each room: one deliberate miss registered, one hint consumed and shown,
+  then all 12 differences clicked at their centres alternating panels.
+  greenhouse: miss ok, hint ok, 12/12 hits, finished, result card shown
+  harbor:     miss ok, hint ok, 12/12 hits, finished, result card shown
+  kitchen:    miss ok, hint ok, 12/12 hits, finished, result card shown
+  museum:     miss ok, hint ok, 12/12 hits, finished, "Dawn over the museum"
+  Console errors: none. Room map with four live thumbnails, modes, stars and
+  best scores also rendered and inspected.
+
+Pixel difference (same renderer, side A vs side B, threshold 30)
+  Every one of the 48 hotspots contains a real change. Smallest:
+  k1 window stars 357 px, g11 clock hands 387 px, g12 cat ribbon 434 px.
+  Largest: m9 crystals 16,166 px, k6 flames and k11 drawer >14,000 px.
+  Sampled changed pixels outside all hotspots are only soft glow spill:
+  greenhouse 697, harbor 1,919, kitchen 917, museum 1,563 (2px grid).
+  Hotspots were enlarged to ellipses after the first pass flagged the
+  lighthouse lamp, hearth, drawer, balance and display cases.
+
+Entry determinism
+  MAKEFUN_OUTPUT_DIR=/tmp/mm-out1 node main.ts   (0.58s)
+  MAKEFUN_OUTPUT_DIR=/tmp/mm-out2 node main.ts   (0.38s)
+  diff -r: byte-identical. dossier.json 1,183,808 bytes (< 1.5 MiB).
+
+Screenshots (real Chromium renders, 1280x720 JPEG, inspected one by one)
+  1-cover.jpg              197,559 B  greenhouse in play, 4 rings, 8 remain
+  2-harbor-hint.jpg        199,356 B  harbor, 3 rings, live hint circle
+  3-alchemist-kitchen.jpg  187,452 B  kitchen, 5 rings, 7 remain
+  4-museum-late.jpg        213,403 B  museum late game, 8 rings, 4 remain
+  All <= 256 KiB; no white strip; HUD titles, counter, timer and hints readable.

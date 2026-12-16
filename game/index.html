@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Moonlit Menagerie — Spot the Difference</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2318273f'/%3E%3Cpath d='M21 5a11 11 0 1 0 6 17A13 13 0 0 1 21 5z' fill='%23f0cf7a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <header id="hud">
+      <button id="brand" type="button" title="Open the room map (L)">
+        <span id="moon-badge" aria-hidden="true">☾</span>
+        <span id="brand-text">
+          <strong>The Moonlit Menagerie</strong>
+          <small id="room-kicker">Room I · Gentle</small>
+        </span>
+      </button>
+
+      <section id="room-heading" aria-live="polite">
+        <h1 id="room-title">The Clockwork Greenhouse</h1>
+        <p id="room-subtitle">Brass flowers open only after midnight</p>
+      </section>
+
+      <section id="meters" aria-label="Game status">
+        <div class="meter" id="remaining-meter">
+          <span>REMAINING</span>
+          <strong><b id="remaining-count">12</b><small> / 12</small></strong>
+        </div>
+        <div class="meter" id="time-meter">
+          <span id="time-label">TIME</span>
+          <strong id="time-value">05:00</strong>
+        </div>
+        <div class="meter">
+          <span>SCORE</span>
+          <strong id="score-value">0</strong>
+        </div>
+        <div class="meter" id="combo-meter">
+          <span>COMBO</span>
+          <strong id="combo-value">×1</strong>
+        </div>
+      </section>
+
+      <nav id="tools" aria-label="Game tools">
+        <button id="hint-button" type="button" title="Hint (H)">✦ Hint <b id="hint-count">3</b></button>
+        <button id="zoom-out" type="button" title="Zoom out">−</button>
+        <button id="zoom-value" type="button" title="Reset view (0)">100%</button>
+        <button id="zoom-in" type="button" title="Zoom in">+</button>
+        <button id="pause-button" type="button" title="Pause (P)">Ⅱ</button>
+        <button id="restart-button" type="button" title="Restart room (R)">↻</button>
+        <button id="sound-button" type="button" title="Sound (M)">♪</button>
+        <button id="help-button" type="button" title="How to play">?</button>
+      </nav>
+    </header>
+
+    <section id="progress-strip">
+      <div id="found-pips" aria-label="Differences found"></div>
+      <p id="message" role="status">Find all 12 differences — either picture counts.</p>
+      <div id="time-track"><div id="time-fill"></div></div>
+    </section>
+
+    <section id="stage">
+      <article class="panel" id="panel-a">
+        <span class="panel-label">ORIGINAL · A</span>
+        <canvas id="canvas-a" width="920" height="800" aria-label="Original picture"></canvas>
+      </article>
+      <div id="divider" aria-hidden="true"><span>✦</span></div>
+      <article class="panel" id="panel-b">
+        <span class="panel-label">MIDNIGHT · B</span>
+        <canvas id="canvas-b" width="920" height="800" aria-label="Changed picture"></canvas>
+      </article>
+    </section>
+
+    <footer id="controls">
+      <span><b>Click</b> either picture</span>
+      <span><kbd>Wheel</kbd> zoom · drag to pan · double-click reset</span>
+      <span><kbd>WASD</kbd> reticle · <kbd>Enter</kbd> mark</span>
+      <span><kbd>H</kbd> hint</span>
+      <span><kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+      <span><kbd>L</kbd> rooms</span>
+    </footer>
+  </main>
+
+  <div id="overlay" hidden>
+    <section id="card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+      <button id="card-close" type="button" aria-label="Close">×</button>
+      <p id="card-kicker">THE NIGHT CURATOR</p>
+      <h2 id="card-title">Choose a room</h2>
+      <p id="card-copy"></p>
+      <div id="card-body"></div>
+      <div id="card-actions"></div>
+    </section>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
